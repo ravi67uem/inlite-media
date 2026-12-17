@@ -1940,10 +1940,8 @@ dialog.posterViewer {
 .mithila {
   --thread: linear-gradient(140deg, #ac9de4 8%, #f1cc86 42%, #9f92e4 70%);
   opacity: 0.22;
-  mask-image:
-    linear-gradient(transparent, #000 20%, #000 75%, transparent 100%),
-    radial-gradient(ellipse 56% 56% at center, #0001 14%, #0005 53%, #000 91%);
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 75%, transparent 100%);
+  mask-image: linear-gradient(transparent, #000 20%, #000 75%, transparent 100%);
 }
 .mithila::before,
 .mithila::after {
@@ -1952,8 +1950,8 @@ dialog.posterViewer {
   inset: 0 auto 0 0;
   width: 50%;
   background: var(--thread);
-  mask: url(/assets/mithila.webp) no-repeat left 12%/200% auto;
-  mask-mode: luminance;
+  -webkit-mask: url(/assets/mithila-mask.webp) no-repeat left 12%/200% auto;
+  mask: url(/assets/mithila-mask.webp) no-repeat left 12%/200% auto;
 }
 .mithila::after {
   left: auto;
@@ -1982,11 +1980,14 @@ dialog.posterViewer {
 @media (max-width: 620px) {
   .mithila {
     opacity: 0.18;
+    -webkit-mask-image: linear-gradient(transparent, #000 16%, #0004 33%, #0004 60%, #000 83%, transparent);
     mask-image: linear-gradient(transparent, #000 16%, #0004 33%, #0004 60%, #000 83%, transparent);
   }
   .mithila::before {
     width: 100%;
+    -webkit-mask-position: left center;
     mask-position: left center;
+    -webkit-mask-size: max(200%, 680px) auto;
     mask-size: max(200%, 680px) auto;
   }
   .mithila::after {
@@ -2000,8 +2001,8 @@ dialog.posterViewer {
   background: linear-gradient(transparent, var(--sky) 5%, var(--sand) 56%, transparent 99%);
   --sky: #bcacf5;
   --sand: #ddc6a1;
-  mask: url(/assets/mahabodhi.webp) center top/cover no-repeat;
-  mask-mode: luminance;
+  -webkit-mask: url(/assets/mahabodhi-mask.webp) center top/cover no-repeat;
+  mask: url(/assets/mahabodhi-mask.webp) center top/cover no-repeat;
   opacity: 0.2;
 }
 footer:before {
@@ -2037,7 +2038,9 @@ footer:before {
 @media (max-width: 620px) {
   .temple {
     top: 0;
+    -webkit-mask-size: auto 78%;
     mask-size: auto 78%;
+    -webkit-mask-position: calc(50% + 22vw) 62%;
     mask-position: calc(50% + 22vw) 62%;
     opacity: 0.18;
   }

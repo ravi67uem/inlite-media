@@ -1,29 +1,22 @@
-import { Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-sans',
-})
-
 export const metadata = {
-  title: 'Inlite Media | Social Media Marketing & Growth Systems',
-  description: 'Inlite Media is an outcome-driven creative agency that builds engineered growth systems for brands through social media marketing, digital strategy and content creation.',
-  keywords: ['social media marketing agency', 'digital marketing agency', 'content marketing', 'growth systems', 'Inlite Media'],
+  title: 'Inlite Media | Creative Marketing Agency in Gaya, Bihar',
+  description: 'Meet Inlite Media, a creative marketing team in Gaya working across branding, social media, content, advertising and search.',
+  keywords: ['creative marketing agency', 'Gaya', 'Bihar', 'social media', 'branding', 'Inlite Media'],
   authors: [{ name: 'Inlite Media' }],
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
-    title: 'Inlite Media - Growth Driven Marketing Agency',
-    description: 'We replace random marketing with engineered growth systems.',
+    title: 'Inlite Media | Creative Marketing Agency in Gaya, Bihar',
+    description: 'A creative marketing team in Gaya, Bihar helping brands grow through content and campaigns.',
     type: 'website',
     url: 'https://inlitemedia.in',
   },
   icons: {
-    icon: '/logo.png',
+    icon: '/assets/logo.svg',
   },
 }
 
@@ -37,12 +30,12 @@ const jsonLd = {
     "https://www.facebook.com/people/Inlite-Media/61583128961822/",
     "https://www.linkedin.com/company/inlitemedia/"
   ],
-  "description": "Inlite Media is an outcome-driven creative agency that builds marketing growth systems."
+  "description": "Inlite Media is a creative marketing team in Gaya, Bihar, working across branding, social media, content, advertising, and search."
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={plusJakartaSans.variable}>
+    <html lang="en">
       <head>
         <script
           type="application/ld+json"

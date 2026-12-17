@@ -1443,6 +1443,10 @@ fieldset input:focus-visible + span {
   .site {
     --pad: 5.4vw;
   }
+  .hero:before,
+  .hero:after {
+    animation: none;
+  }
   header {
     height: 74px;
     gap: 5px;

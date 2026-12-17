@@ -51,7 +51,7 @@ const clientLogos = [
 ] as const;
 
 function Client({ n }: { n: number }) {
-  return <img className="client" src={'/assets/l' + n + '.png'} alt={clients[n]} />;
+  return <img className="client" src={'/assets/l' + n + '.png'} alt={clients[n]} loading="lazy" />;
 }
 function Clock() {
   const [time, setTime] = useState('');
@@ -111,6 +111,7 @@ function HeroLight() {
     const node = group.current!;
     const paths = Array.from(node.querySelectorAll('path'));
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const smallScreen = window.matchMedia('(max-width: 620px)');
     let visible = false,
       frame = 0,
       time = 0,
@@ -126,7 +127,7 @@ function HeroLight() {
     }
     function sync() {
       cancelAnimationFrame(frame);
-      if (reduced.matches) {
+      if (reduced.matches || smallScreen.matches) {
         time = 0;
         paint(0);
         return;
@@ -142,11 +143,13 @@ function HeroLight() {
     });
     observer.observe(node.ownerSVGElement!);
     reduced.addEventListener('change', sync);
+    smallScreen.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
       reduced.removeEventListener('change', sync);
+      smallScreen.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
     };
   }, []);
@@ -214,7 +217,9 @@ function ClientPreviews() {
     let id = 0,
       t = 0,
       last = 0,
-      position = 0;
+      position = 0,
+      visible = false,
+      introduced = false;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const reel = row.querySelectorAll<HTMLElement>('.reelScreen')[Math.floor(reels.length / 2)];
     function center() {
@@ -226,12 +231,15 @@ function ClientPreviews() {
       position = row.scrollLeft;
     }
     center();
-    let introduced = false;
+    function sync() {
+      cancelAnimationFrame(id);
+      if (!visible || reduced.matches || document.hidden) return;
+      last = performance.now();
+      id = requestAnimationFrame(animate);
+    }
     function animate(now: number) {
       const delta = Math.min(50, now - last);
       last = now;
-      const bounds = row.getBoundingClientRect();
-      const visible = bounds.top < innerHeight * 0.75 && bounds.bottom > 0;
       if (visible && !introduced) {
         introduced = true;
         t = now + 12000;
@@ -250,16 +258,25 @@ function ClientPreviews() {
         if (position >= row.scrollWidth / 2) position -= row.scrollWidth / 2;
         row.scrollLeft = position;
       }
-      id = requestAnimationFrame(animate);
+      if (visible && !reduced.matches && !document.hidden) id = requestAnimationFrame(animate);
     }
     function pause() {
       t = performance.now() + 3500;
     }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(row);
+    reduced.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
     row.addEventListener('pointerdown', pause);
     row.addEventListener('wheel', pause);
-    id = requestAnimationFrame(animate);
     return () => {
       cancelAnimationFrame(id);
+      observer.disconnect();
+      reduced.removeEventListener('change', sync);
+      document.removeEventListener('visibilitychange', sync);
       row.removeEventListener('pointerdown', pause);
       row.removeEventListener('wheel', pause);
     };
@@ -778,6 +795,7 @@ export default function Home() {
                       src={'/assets/clients/' + file + '.webp'}
                       alt={name}
                       className={['client', file, tone].join(' ')}
+                      loading="lazy"
                     />
                   </div>
                 ))}
@@ -802,6 +820,7 @@ export default function Home() {
                 height="1254"
                 alt="The five members of the Inlite Media team together under marigold garlands and warm lights"
                 decoding="async"
+                loading="lazy"
               />
               <span>
                 <img src={logo} alt="" />
